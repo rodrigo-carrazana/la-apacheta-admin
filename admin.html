@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Apacheta - Panel de Control Premium (Google Sheets)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
+                        },
+                        earth: {
+                            50: '#FAF6F0',
+                            100: '#F3EFE9',
+                            200: '#E6DEC9',
+                            800: '#2C2219',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="sheet-config.js"></script>
+</head>
+<body class="bg-earth-50 text-earth-800 min-h-screen font-sans pb-16">
+    <div id="admin-auth-modal" class="fixed inset-0 flex items-center justify-center bg-black/60 z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-earth-800">Acceso Administrador</h2>
+            <input type="password" id="admin-pass-input" placeholder="Contraseña" class="w-full px-3 py-2 border border-earth-200 rounded mb-4 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button onclick="validateAdminPass()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 rounded">Ingresar</button>
+            <p id="admin-pass-error" class="text-sm text-red-600 mt-2 hidden">Contraseña incorrecta</p>
+        </div>
+    </div>
+    <script>
+        const ADMIN_PASSWORD = "papasconmilanesa";
+        sessionStorage.setItem('adminAuth', 'true');
+        document.getElementById('admin-auth-modal').classList.add('hidden');
+        function validateAdminPass() {
+            const input = document.getElementById('admin-pass-input').value;
+            if (input === ADMIN_PASSWORD) {
+                sessionStorage.setItem('adminAuth', 'true');
+                document.getElementById('admin-auth-modal').classList.add('hidden');
+                showAdminContent(true);
+            } else {
+                document.getElementById('admin-pass-error').classList.remove('hidden');
+            }
+        }
+        (function(){
+            const authorized = sessionStorage.getItem('adminAuth') === 'true';
+            if (!authorized) {
+                document.getElementById('admin-auth-modal').classList.remove('hidden');
+                showAdminContent(false);
+            }
+        })();
+    </script>
+    <!-- Main admin UI (simplified) -->
+    <div class="max-w-5xl mx-auto px-4 py-6">
+        <header class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-brand-600">La Apacheta Admin</h1>
+            <button onclick="openModal()" class="bg-brand-600 text-white px-4 py-2 rounded">Nuevo Artículo</button>
+        </header>
+        <!-- Product list placeholder -->
+        <div id="admin-products-list" class="space-y-4">Cargando...</div>
+    </div>
+    <script src="js/admin.js"></script>
+</body>
+</html>
